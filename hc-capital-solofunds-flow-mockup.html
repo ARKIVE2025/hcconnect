@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>HC Capital — SoloFunds Guided Return Flow · Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5F3; --surface:#FFFFFF; --surface2:#EEF1EE; --ink:#13233A; --muted:#5B6B82; --line:#DCE2DC;
+    --navy:#10243E; --navy2:#1B365E; --teal:#0B7A67; --teal-dark:#075E4F; --gold:#B9975F; --gold-bg:#FBF3E2;
+    --green:#0B7A67; --amber:#9A6B12; --amber-bg:#FEF3C7; --blue-bg:#E8EEF6; --red:#B42318;
+    --radius:16px; --radius-sm:10px;
+    --shadow:0 10px 30px rgba(16,36,62,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0B1420; --surface:#13233A; --surface2:#1A2E4A; --ink:#EAF0F7; --muted:#9FB0C6; --line:#24344E; --navy:#0E1E35; --gold-bg:#2A2416; --amber-bg:#2E2510; --blue-bg:#1C2E4A; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+  button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+  a{color:var(--teal)}
+  .wrap{--wrap-pad:24px;max-width:1240px;margin:0 auto;padding:0 var(--wrap-pad) 64px;padding-left:max(var(--wrap-pad),env(safe-area-inset-left));padding-right:max(var(--wrap-pad),env(safe-area-inset-right))}
+  /* Header */
+  .topbar{background:var(--navy);color:#fff;margin:0 calc(var(--wrap-pad) * -1);padding:0 var(--wrap-pad);border-radius:0 0 18px 18px}
+  .topbar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:42px;height:42px;background:#fff;color:var(--navy);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em;border-radius:9px}
+  .brand b{font-family:Archivo,sans-serif;font-size:18px;letter-spacing:.02em;display:block;line-height:1}
+  .brand span{font-size:12.5px;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+  .mock-badge{background:var(--gold);color:#1A1406;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;white-space:nowrap}
+  .hero{padding:36px 0 10px;max-width:860px}
+  .hero h1{font-family:Archivo,sans-serif;font-size:clamp(28px,4.2vw,46px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:780px;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p{color:var(--muted);font-size:17px;max-width:68ch;margin:14px 0 0;line-height:1.65}
+  /* Flow strip */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:24px 0 8px}
+  .flow-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .flow-step i{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;font-family:Archivo,sans-serif}
+  @media(prefers-color-scheme:dark){.flow-step i{background:var(--teal)}}
+  .flow-step b{display:block;font-family:Archivo,sans-serif;font-size:13.5px;margin:10px 0 4px;line-height:1.25}
+  .flow-step span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
+  .flow-step.active{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+  /* Why HC Capital */
+  .why{margin:26px 0 6px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;overflow:hidden}
+  .why-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7ED3BE;margin:0 0 8px}
+  .why h2{font-family:Archivo,sans-serif;font-size:clamp(24px,3.6vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:760px}
+  .why h2 em{font-style:normal;color:#E9C87E}
+  .why-lead{color:rgba(255,255,255,.86);font-size:16.5px;max-width:760px;margin:12px 0 0;line-height:1.6}
+  .why-lead strong{color:#fff}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .why-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px}
+  .why-card .why-ico{font-size:22px;line-height:1}
+  .why-card b{display:block;font-family:Archivo,sans-serif;font-size:16px;margin:10px 0 6px;line-height:1.25}
+  .why-card p{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.84)}
+  .why-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .why-vs div{border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.55}
+  .why-vs .alone{background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);border:1px dashed rgba(255,255,255,.22)}
+  .why-vs .withus{background:#fff;color:var(--navy)}
+  .why-vs b{display:block;font-family:Archivo,sans-serif;font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+  .why-private{margin-top:16px;background:rgba(233,200,126,.14);border:1px solid rgba(233,200,126,.35);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.55;color:#FFF7E0}
+  /* Follow-up sequence */
+  .followup-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .follow-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .follow-card .when{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);font-weight:800}
+  .follow-card b{display:block;font-family:Archivo,sans-serif;font-size:15px;margin:6px 0 6px;line-height:1.3}
+  .follow-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+  .follow-card .copy{margin-top:10px;background:var(--surface2);border-radius:10px;padding:11px 12px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+  @media(max-width:860px){.why-grid{grid-template-columns:1fr}.why-vs{grid-template-columns:1fr}.followup-grid{grid-template-columns:1fr}}
+  /* Tabs */
+  .tabs{display:flex;gap:8px;background:var(--surface2);padding:6px;border-radius:999px;width:fit-content;margin:22px 0 18px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-family:Archivo,sans-serif;font-size:14px;cursor:pointer;color:var(--muted)}
+  .tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+  @media(prefers-color-scheme:dark){.tabs button[aria-selected="true"]{background:#fff;color:var(--navy)}}
+  .panel{display:none}.panel.show{display:block}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  .grid-borrower{grid-template-columns:minmax(360px,460px) 1fr}
+  .side-stack{display:grid;gap:20px;align-content:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card-h{padding:20px 22px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .card-h h2{font-family:Archivo,sans-serif;font-size:19px;margin:0;line-height:1.25}
+  .card-h p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.55;max-width:58ch}
+  .card-b{padding:18px 22px 22px}
+  /* Org table */
+  .applicant{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .applicant:first-child{border-top:0;padding-top:4px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--blue-bg);display:grid;place-items:center;font-weight:700;font-family:Archivo,sans-serif;font-size:13px;flex:none}
+  .applicant-main{flex:1;min-width:0}
+  .applicant-main b{font-size:15px}
+  .meta{font-size:13px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+  .pill.new{background:var(--blue-bg);color:var(--navy2)} @media(prefers-color-scheme:dark){.pill.new{color:#BFD2EE}}
+  .pill.sent{background:var(--amber-bg);color:var(--amber)}
+  .pill.returned{background:#DFF5EE;color:var(--teal-dark)} @media(prefers-color-scheme:dark){.pill.returned{background:#123B33;color:#7ED3BE}}
+  .pill.verified{background:var(--navy);color:#fff}
+  .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:Archivo,sans-serif;white-space:nowrap}
+  .btn-primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn:active{transform:translateY(1px)}
+  /* Link preview */
+  .linkbox{background:var(--surface2);border:1px dashed color-mix(in srgb,var(--teal) 45%,var(--line));border-radius:12px;padding:14px}
+  .linkbox code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;word-break:break-all;display:block;margin:6px 0}
+  .small{font-size:13px;color:var(--muted)}
+  /* Borrower phone */
+  .phone{max-width:430px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+  .phone-head{background:var(--navy);color:#fff;padding:20px}
+  .phone-head h3{margin:0;font-family:Archivo,sans-serif;font-size:20px;line-height:1.15}
+  .phone-head p{margin:7px 0 0;opacity:.82;font-size:14px}
+  .progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;margin-top:16px;overflow:hidden}
+  .progress i{display:block;height:100%;background:#3EC6AE;width:0%;transition:width .35s ease}
+  .phone-body{padding:8px 20px 20px}
+  .step{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .step:last-of-type{border-bottom:0}
+  .check{width:26px;height:26px;flex:none;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;margin-top:2px;cursor:pointer;background:var(--surface);font-size:14px;color:#fff}
+  .step.done .check{background:var(--teal);border-color:var(--teal)}
+  .step.done .step-title{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--teal) 60%,transparent);text-decoration-thickness:2px}
+  .step-title{font-weight:700;font-family:Archivo,sans-serif;font-size:15px;line-height:1.3}
+  .step p{margin:5px 0 0;font-size:14px;color:var(--muted)}
+  .step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .step-actions a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+  .step-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .callout{background:var(--gold-bg);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:12px;padding:13px 14px;font-size:13.5px;margin:14px 0}
+  /* Form */
+  label{font-weight:700;font-size:13.5px;display:block;margin:14px 0 6px;font-family:Archivo,sans-serif}
+  label span{color:var(--red)}
+  input,select,textarea{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;min-height:48px}
+  input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--teal) 25%,transparent);border-color:var(--teal)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .success{display:none;background:#E6F6F1;border:1px solid #A7DFD1;border-radius:14px;padding:18px;margin-top:18px}
+  @media(prefers-color-scheme:dark){.success{background:#12332C;border-color:#1E5A4D}}
+  .success.show{display:block}
+  .ref{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--surface);border:1px dashed var(--line);padding:10px;border-radius:8px;margin-top:10px;word-break:break-all}
+  /* Side notes */
+  .note-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .note-list li{display:flex;gap:10px;font-size:14px}
+  .note-list li::before{content:"✓";width:22px;height:22px;flex:none;background:#DFF5EE;color:var(--teal-dark);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;margin-top:1px}
+  @media(prefers-color-scheme:dark){.note-list li::before{background:#123B33;color:#7ED3BE}}
+  .assumptions{margin-top:18px}
+  .assumptions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .assump{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}
+  .assump b{font-family:Archivo,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+  .assump p{margin:7px 0 0;font-size:14px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;line-height:1.55}
+  footer span{max-width:62ch}
+  /* ---- Desktop / PC polish (861px and up) ---- */
+  @media(min-width:861px){
+    .btn{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+    .btn:hover{box-shadow:0 4px 14px rgba(16,36,62,.12)}
+    .btn-primary:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+    .tabs button{transition:background .15s ease,color .15s ease}
+    .tabs button:hover{color:var(--ink)}
+    .tabs button[aria-selected="true"]:hover{color:#fff}
+    .flow-step{transition:border-color .15s ease,box-shadow .15s ease}
+    .flow-step:hover{border-color:color-mix(in srgb,var(--teal) 40%,var(--line));box-shadow:var(--shadow)}
+    .applicant{padding:16px 2px;align-items:center}
+    .applicant .btn{flex:none}
+    .step-actions a:hover{border-color:var(--teal);color:var(--teal-dark)}
+    .step-actions a.primary:hover{background:var(--navy2);color:#fff}
+    a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 35%,transparent);outline-offset:2px}
+  }
+  @media(min-width:1024px){
+    .wrap{--wrap-pad:32px}
+    .hero{padding:44px 0 14px}
+    .flow{gap:14px;margin:28px 0 10px}
+    .flow-step{padding:18px 16px}
+    .flow-step b{font-size:14px}
+    .flow-step span{font-size:13.5px}
+    .why{padding:36px 34px;border-radius:22px;margin-top:30px}
+    .why-grid{gap:14px;margin-top:24px}
+    .why-card{padding:20px}
+    .why-vs{gap:14px}
+    .why-vs div{padding:16px 18px}
+    .tabs{margin:28px 0 20px}
+    .grid2{gap:24px}
+    /* Borrower: guide left at phone width, return form fills the rest and sticks while scrolling the steps */
+    #returnFormCard{position:sticky;top:24px}
+    /* Org & message: side column sticks so context stays visible beside the long inbox / email */
+    .side-stack{position:sticky;top:24px}
+    .followup-grid{gap:14px}
+    .follow-card{padding:18px}
+    .assumptions{margin-top:28px}
+    .assumptions-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .assump{padding:18px}
+  }
+  @media(min-width:1280px){
+    .assumptions-grid{grid-template-columns:repeat(4,1fr)}
+    .assump p{font-size:13.5px}
+  }
+  @media(min-width:861px) and (max-width:1023px){
+    .assumptions-grid{grid-template-columns:repeat(2,1fr)}
+    .grid-borrower{grid-template-columns:1fr 1fr}
+  }
+  /* Mobile visitor bar — only visible on small screens in borrower view */
+  .mobile-bar{display:none}
+  .mobile-hint{display:none}
+  @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.assumptions-grid{grid-template-columns:1fr}.flow-step:last-child{grid-column:span 2}}
+  @media(max-width:640px){
+    .wrap{--wrap-pad:14px;padding:0 var(--wrap-pad) 88px;padding-left:max(var(--wrap-pad),env(safe-area-inset-left));padding-right:max(var(--wrap-pad),env(safe-area-inset-right))}
+    .topbar{border-radius:0 0 14px 14px}
+    .topbar-in{flex-wrap:wrap;padding:12px 0;gap:10px}
+    .brand b{font-size:16px}.brand span{font-size:11px}
+    .mark{width:38px;height:38px}
+    .mock-badge{font-size:11px;padding:6px 9px}
+    .hero{padding:20px 0 4px}
+    .hero h1{font-size:28px;line-height:1.02}
+    .hero p{font-size:16px;line-height:1.6}
+    /* Flow becomes a vertical timeline on phones — no sideways scroll, easy thumb scan */
+    .flow{grid-template-columns:1fr;gap:8px;margin:18px 0 4px}
+    .flow-step{display:flex;gap:12px;align-items:flex-start;padding:13px 14px}
+    .flow-step i{flex:none;margin-top:1px}
+    .flow-step b{margin:2px 0 2px;font-size:14px}
+    .flow-step:last-child{grid-column:auto}
+    .why{padding:20px 16px;border-radius:16px;margin-top:20px}
+    .why h2{font-size:26px}
+    .why-lead{font-size:15.5px}
+    .why-card{padding:15px}
+    /* Tabs become full-width, sticky, thumb-friendly */
+    .tabs{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:1fr;width:100%;border-radius:14px;padding:5px;margin:18px 0 14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+    .tabs button{min-height:48px;padding:11px 12px;font-size:14.5px;text-align:left;display:flex;align-items:center;width:100%}
+    .card{border-radius:14px}
+    .card-h{padding:16px 16px 0;flex-wrap:wrap}
+    .card-h h2{font-size:18px}
+    .card-b{padding:14px 16px 18px}
+    /* Org inbox stacks cleanly */
+    .applicant{flex-direction:column;gap:10px;padding:14px 0}
+    .applicant .btn{width:100%;justify-content:center;display:flex;min-height:48px;align-items:center}
+    .applicant-main{width:100%}
+    .meta{font-size:13.5px;line-height:1.5;word-break:break-word}
+    .linkbox code{font-size:12px}
+    /* Borrower guide — the main mobile experience — goes full-bleed */
+    .phone{max-width:100%;border-radius:20px;border-width:1px}
+    .phone-head{padding:18px 16px}
+    .phone-head h3{font-size:21px}
+    .phone-body{padding:4px 16px 18px}
+    .step{gap:12px;padding:18px 0}
+    .check{width:34px;height:34px;min-width:34px;font-size:16px;border-width:2px}
+    .step-title{font-size:15.5px}
+    .step p{font-size:14.5px;line-height:1.6}
+    .step-actions{flex-direction:column}
+    .step-actions a{min-height:48px;justify-content:center;width:100%;font-size:14px;padding:11px 14px}
+    .callout{font-size:14px;padding:13px}
+    /* Return form: two columns collapse, big tap targets */
+    #returnFormCard .card-b div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+    #returnForm button[type="submit"]{min-height:52px;font-size:15px}
+    textarea{min-height:72px}
+    .follow-card{padding:15px}
+    footer{flex-direction:column;gap:6px;font-size:12.5px}
+    .toast{bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 28px);border-radius:14px;padding:13px 14px}
+    .mobile-hint{display:flex;gap:9px;align-items:flex-start;background:var(--blue-bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.5;margin:14px 0 0}
+    /* Sticky bottom action for mobile borrowers */
+    .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+    .mobile-bar.show-mobile{display:flex}
+    .mobile-bar button{flex:1;min-height:50px;border-radius:999px;font-size:14.5px}
+    .mobile-bar .bar-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block;line-height:1}
+  }
+  @media(max-width:380px){.hero h1{font-size:25px}.tabs button{font-size:13.5px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand"><div class="mark">HC</div><div><b>HC CAPITAL</b><span>Guided Lending Help</span></div></div>
+      <div class="mock-badge">Mockup — For Review</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>What happens after your HC Capital form: <em>We guide you to SoLo Funds, then you come back and confirm.</em></h1>
+    <p>HC Capital is not the lender — <strong style="color:var(--ink)">we only help you get to a better lending option.</strong> Once we receive your form, we send you a step-by-step guide to apply on SoLo Funds — download the app or go to solofunds.com and post your loan request there, where lenders on that platform decide on funding. When you’re done, return to HC Capital and submit the exact name on that loan request so we can find, match, and verify it for you.</p>
+    <p style="font-size:15.5px"><strong style="color:var(--ink)">We understand — and it’s private.</strong> Needing help before payday is nothing to be embarrassed about. Nothing you share with HC Capital is posted publicly, shared with people you know, or used to judge you. It stays between you and us.</p>
+    <div class="mobile-hint" role="note"><span aria-hidden="true">📱</span><span><strong>On your phone?</strong> You’re in the right place. This page is built for mobile — tap <strong>Borrower view</strong> below, follow the steps one by one, and use the button at the bottom of your screen to jump straight to the Step 5 form when you’re done on SoLo Funds. No pinching, no sideways scrolling.</span></div>
+  </section>
+
+  <div class="flow" aria-label="End to end flow">
+    <div class="flow-step"><i>1</i><b>You submit your form</b><span>You send HC Capital your details and the amount you’re requesting.</span></div>
+    <div class="flow-step"><i>2</i><b>HC Capital sends your guide</b><span>We send you one personal link by email or text with your next steps.</span></div>
+    <div class="flow-step active"><i>3</i><b>You apply on SoLo Funds</b><span>Download the SoLo Funds app or go to solofunds.com and post your loan request.</span></div>
+    <div class="flow-step"><i>4</i><b>You return &amp; submit the name</b><span>Come back to HC Capital and enter the exact name on your SoLo Funds loan request.</span></div>
+    <div class="flow-step"><i>5</i><b>HC Capital helps match &amp; verify</b><span>We find that name on SoLo Funds, match it to your form, and help move you toward that better lending option — funding itself is decided on SoLo Funds, not by HC Capital.</span></div>
+  </div>
+
+  <section class="why" aria-label="Why getting help from HC Capital is better">
+    <p class="why-eyebrow">Why getting help from HC Capital is better</p>
+    <h2>We don’t lend. <em>We help you get to a better lending option.</em></h2>
+    <p class="why-lead">To be clear: <strong>HC Capital does not lend money, fund loans, approve requests, or guarantee funding.</strong> SoLo Funds is the platform where lending happens, and lenders there make the funding decisions. <strong>HC Capital’s job is to help you get there the right way</strong> — guiding you step by step, checking your request is set up right, and following up personally until it’s matched and verified. That help is the difference between posting a request and hoping, and posting it with a team looking out for you.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-ico" aria-hidden="true">🤝</div><b>We understand</b><p>Life happens — a bill, a car repair, a short week. We get it, and there’s no judgment here, no lecture, and no explaining yourself over and over. You tell us once, and we help you move toward a better lending option.</p></div>
+      <div class="why-card"><div class="why-ico" aria-hidden="true">🔒</div><b>It’s private</b><p>Your business stays your business. We don’t post your situation publicly, we don’t contact your family, friends, or employer about your request, and we don’t share your details beyond what’s needed to help match and verify you on SoLo Funds.</p></div>
+      <div class="why-card"><div class="why-ico" aria-hidden="true">🧭</div><b>You’re guided, not guessing</b><p>One wrong name, amount, or step on SoLo Funds can leave a request sitting unmatched. We walk you through it in plain language, tell you exactly what to copy down, and confirm it on our end — so you reach that lending option set up right the first time.</p></div>
+    </div>
+    <div class="why-vs">
+      <div class="alone"><b>Trying to figure it out alone</b>You work out the app by yourself, post into a long list of requests, and if something doesn’t match, no one tells you — and no one is following up to help you fix it.</div>
+      <div class="withus"><b>With HC Capital’s help ✓</b>You get a personal guide to a better lending option, a real follow-up if you get stuck, and a team that finds your name, matches it to your form, verifies it, and contacts you directly with what happens next. We help — SoLo Funds lenders decide on funding.</div>
+    </div>
+    <div class="why-private"><strong>Private, from start to finish:</strong> Your form, your guide link, and your follow-ups from HC Capital go only to the email and phone you gave us. If we reach out again, it’s discreet — just HC Capital helping you, just for you, and never a public post about your request.</div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Choose view">
+    <button role="tab" aria-selected="true" data-tab="org">🏢 &nbsp;Organization view</button>
+    <button role="tab" aria-selected="false" data-tab="borrower">📱 &nbsp;Borrower view — what they see</button>
+    <button role="tab" aria-selected="false" data-tab="message">✉️ &nbsp;The message &amp; follow-up you send</button>
+  </div>
+
+  <!-- ORG PANEL -->
+  <section class="panel show" id="panel-org">
+    <div class="grid2 grid-org">
+      <div class="card">
+        <div class="card-h"><div><h2>Inbox — forms received</h2><p>Sample applicants for the mockup. Tap “Send guided process” to see the status change.</p></div><span class="pill new" id="queueCount">3 waiting</span></div>
+        <div class="card-b" id="applicantList">
+          <div class="applicant" data-id="a1">
+            <div class="avatar">JM</div>
+            <div class="applicant-main"><b>Jordan Miller</b><div class="meta">jordan.miller@example.com · $200 requested · Today, 9:41 AM</div><div style="margin-top:7px"><span class="pill new status">● New — not sent</span></div></div>
+            <button class="btn btn-primary send-btn">Send guided process →</button>
+          </div>
+          <div class="applicant" data-id="a2">
+            <div class="avatar">AS</div>
+            <div class="applicant-main"><b>Alicia Simmons</b><div class="meta">alicia.s@example.com · $100 requested · Today, 8:15 AM</div><div style="margin-top:7px"><span class="pill sent status">● Guide sent — waiting</span></div></div>
+            <button class="btn" disabled>Guide sent</button>
+          </div>
+          <div class="applicant" data-id="a3">
+            <div class="avatar">DR</div>
+            <div class="applicant-main"><b>David Reed</b><div class="meta">d.reed@example.com · $150 requested · Yesterday</div><div style="margin-top:7px"><span class="pill returned status">● Returned — name submitted</span></div><div class="meta" style="margin-top:6px">Name on SoLo request: <strong style="color:var(--ink)">David Reed</strong> · Submitted today, 10:02 AM</div></div>
+            <button class="btn btn-navy verify-btn">Mark verified ✓</button>
+          </div>
+          <div class="applicant" data-id="a4">
+            <div class="avatar">TP</div>
+            <div class="applicant-main"><b>Tanya Price</b><div class="meta">tanya.p@example.com · $100 requested · Yesterday</div><div style="margin-top:7px"><span class="pill verified status">● Verified on SoLo</span></div></div>
+            <button class="btn" disabled>Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-h"><div><h2>What “Send” actually sends</h2><p>One link, no app for them to figure out alone.</p></div></div>
+          <div class="card-b">
+            <div class="linkbox">
+              <span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Personal guided link</span>
+              <code>hccapital.example/guide/jordan-miller-a7f3</code>
+              <span class="small">Pre-filled with Jordan’s name, email &amp; $200 amount so the return form can be matched automatically.</span>
+            </div>
+            <ul class="note-list" style="margin-top:16px">
+              <li>Sent by email and / or text to the contact from the original form</li>
+              <li>Borrower never has to re-type what HC Capital already has</li>
+              <li>Link tracks: opened → SoLo clicked → returned</li>
+              <li><span><strong>Strong follow-up included:</strong> if they don’t return, they get the Day 1 / Day 3 / final follow-ups in the Message tab — every one leads with “we understand, it’s private, HC Capital only helps you get to a better lending option, and we’ll help verify it for you”</span></li>
+            </ul>
+            <button class="btn" style="margin-top:16px" onclick="switchTab('message')">Preview the message →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>Matching rule</h2></div></div>
+          <div class="card-b" style="padding-top:10px">
+            <p style="margin:0;font-size:14.5px">HC Capital matches on <strong>three things together</strong> — not the name alone:</p>
+            <p class="small" style="font-size:14px;margin:10px 0 0">1 &nbsp;Exact name on the SoLo loan request<br>2 &nbsp;Email or phone from the first form<br>3 &nbsp;Requested amount</p>
+            <div class="callout" style="margin-bottom:0"><strong>Important:</strong> Without a SoLo integration, this is manual verification — staff search SoLo for that exact name. The mockup does not auto-verify inside SoLo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BORROWER PANEL -->
+  <section class="panel" id="panel-borrower">
+    <div class="grid2 grid-borrower">
+      <div class="phone" aria-label="Borrower guided process preview">
+        <div class="phone-head">
+          <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;font-weight:700">HC Capital · Your next steps</div>
+          <h3>Hi Jordan — let’s finish your $200 request on SoLo Funds</h3>
+          <p>Takes about 5–10 minutes. Follow each step, then come back to this page for the last one. HC Capital doesn’t lend directly — we’re here to help you get to a better lending option on SoLo Funds.</p>
+          <p style="opacity:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 11px"><strong>We understand, Jordan — and it’s private.</strong> No judgment, no public post, nothing shared with people you know. This guide is just between you and HC Capital, and we’ll stay with you until your request is matched.</p>
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+          <div style="font-size:12.5px;margin-top:7px;opacity:.85" id="progressText">0 of 5 steps done</div>
+        </div>
+        <div class="phone-body">
+          <div class="step" data-step>
+            <button class="check" aria-label="Mark step 1 done">✓</button>
+            <div><div class="step-title">1. Get SoLo Funds</div><p>Download the SoLo Funds app, or use the website if you prefer a browser.</p>
+              <div class="step-actions"><a class="primary" href="https://solofunds.com" target="_blank" rel="noopener">Go to solofunds.com ↗</a><a href="https://solofunds.com" target="_blank" rel="noopener">Download the app ↗</a></div>
+            </div>
+          </div>
+          <div class="step" data-step>
+            <button class="check" aria-label="Mark step 2 done">✓</button>
+            <div><div class="step-title">2. Create your account &amp; verify ID</div><p>Sign up with the same email you gave HC Capital. Complete identity verification when SoLo Funds asks.</p></div>
+          </div>
+          <div class="step" data-step>
+            <button class="check" aria-label="Mark step 3 done">✓</button>
+            <div><div class="step-title">3. Connect your bank &amp; debit card</div><p>Link the bank account and debit card SoLo Funds requires before you can post a request.</p></div>
+          </div>
+          <div class="step" data-step>
+            <button class="check" aria-label="Mark step 4 done">✓</button>
+            <div><div class="step-title">4. Create your loan request on SoLo Funds</div><p>Use the amount from your HC Capital form — <strong style="color:var(--ink)">$200</strong> in this example. New SoLo Funds members may start with a lower limit (often up to $100) — if SoLo Funds caps you, post what it allows and tell us in the form below.</p>
+              <div class="callout"><strong>Copy this down before you leave:</strong><br>The exact name shown on your SoLo Funds loan request. You will need it in Step 5 — spelling and all.</div>
+            </div>
+          </div>
+          <div class="step" data-step>
+            <button class="check" aria-label="Mark step 5 done">✓</button>
+            <div><div class="step-title">5. Come back to HC Capital &amp; submit that name</div><p>Posting on SoLo Funds isn’t the last step — HC Capital can only find and track your request once you submit the form on the right.</p></div>
+          </div>
+          <div class="callout" style="margin-top:16px"><strong>Why not just stay on SoLo Funds?</strong><br>Because with HC Capital’s help you’re not just another request in the list. We don’t lend or fund it ourselves — we guided you to this better lending option, we’ll help find and verify the name you submit in Step 5, and we’ll follow up with you personally — privately — about what happens next. On your own, no one is checking for you.</div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;display:flex" onclick="document.getElementById('returnFormCard').scrollIntoView({behavior:'smooth',block:'center'})">I’ve posted my request — go to Step 5 form ↓</button>
+        </div>
+      </div>
+
+      <div class="card" id="returnFormCard">
+        <div class="card-h"><div><h2>Step 5 — Confirm your SoLo Funds request with HC Capital</h2><p>Submit this form after you’ve posted your request on SoLo Funds. In the live version it goes straight to HC Capital’s inbox above.</p></div></div>
+        <div class="card-b">
+          <form id="returnForm" novalidate>
+            <label for="fName">Name on the loan request <span>*</span></label>
+            <input id="fName" autocomplete="name" placeholder="Exactly as it appears on SoLo Funds — e.g. Jordan Miller" required>
+            <div class="hint">Copy it letter-for-letter. “Jordan Miller” and “J. Miller” will not match the same way.</div>
+
+            <label for="fContact">Email or phone from your first form <span>*</span></label>
+            <input id="fContact" placeholder="So we can match you to your first form" required>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><label for="fAmount">Amount requested on SoLo Funds</label><input id="fAmount" inputmode="decimal" placeholder="$200"></div>
+              <div><label for="fDate">Date you posted it</label><input id="fDate" type="date"></div>
+            </div>
+
+            <label for="fNote">Anything different? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+            <textarea id="fNote" rows="2" placeholder="e.g. SoLo only let me request $100 to start"></textarea>
+
+            <div id="formError" style="display:none;color:var(--red);font-size:14px;font-weight:600;margin-top:12px"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;display:flex;justify-content:center;margin-top:18px;padding:13px">Submit — tell HC Capital I’m done ✓</button>
+            <p class="small" style="text-align:center;margin:10px 0 0">Mockup only — submitting here shows the confirmation below and does not send real data.</p>
+          </form>
+
+          <div class="success" id="successBox" role="status">
+            <div style="font-size:22px">✅</div>
+            <h3 style="margin:6px 0 4px;font-family:Archivo,sans-serif">Received — you’re done, <span id="successName">Jordan</span>.</h3>
+            <p style="margin:0;font-size:14.5px">HC Capital will look for <strong id="successExact">your name</strong> on SoLo Funds and match it to your first form. Keep your SoLo Funds request open — don’t cancel or re-post it under a different name. HC Capital only helps you reach this lending option — any funding decision is made by lenders on SoLo Funds, not by HC Capital.</p>
+            <p style="margin:8px 0 0;font-size:14.5px">And don’t worry — this stays private. We’ll only contact you, at the email or phone from your first form, and only about your request.</p>
+            <div class="ref">Confirmation ref: <span id="refCode">HC-XXXXXX</span><br><span class="small">Next: HC Capital verifies your request on SoLo Funds, then contacts you at the email / phone from your first form.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE PANEL -->
+  <section class="panel" id="panel-message">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><div><h2>Email version</h2><p>The message HC Capital sends back after receiving the form.</p></div><span class="pill sent">Template</span></div>
+        <div class="card-b">
+          <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden">
+            <div style="background:var(--surface2);padding:12px 14px;font-size:13px"><strong>From:</strong> HC Capital &lt;contact@hccapitalfund.com&gt;<br><strong>Subject:</strong> Jordan — your next steps to finish your request on SoLo Funds</div>
+            <div style="padding:16px 14px;font-size:14.5px">
+              <p style="margin-top:0">Hi Jordan,</p>
+              <p>We received your form — thank you. <strong>We understand</strong> that when money is tight, the last thing you need is a confusing process or having to ask twice. That’s why we’re walking with you through this, step by step.</p>
+              <p style="background:var(--gold-bg);border-radius:10px;padding:11px 12px"><strong>Why HC Capital’s help is better than figuring it out alone:</strong> HC Capital is not the lender — we only help you get to a better lending option. You’re not posting on SoLo Funds alone and hoping someone finds you. We guide you to post it correctly, then we personally help find, match, and verify your request and follow up with you. Lenders on SoLo Funds make the funding decision. <strong>And it’s private</strong> — your request is never posted publicly by us, and we never contact your family, friends, or employer about it.</p>
+              <p>Your next step happens on <strong>SoLo Funds</strong>, and we’ve made it step-by-step so nothing gets missed:</p>
+              <ol style="padding-left:20px;margin:10px 0"><li>Download SoLo Funds or go to solofunds.com</li><li>Create your account and verify your ID</li><li>Connect your bank account and debit card</li><li>Create your loan request for $200</li><li><strong>Come back using the button below</strong> and submit the exact name on your loan request</li></ol>
+              <a href="#" onclick="switchTab('borrower');return false;" style="display:inline-flex;align-items:center;min-height:42px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px">Start my guided steps →</a>
+              <p class="small" style="margin-top:14px">That last step — returning to HC Capital to submit the name on your loan request — is how we find your request on SoLo Funds. If you skip it, we may not be able to match you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-h"><div><h2>Text / SMS version</h2></div></div>
+          <div class="card-b" style="padding-top:12px">
+            <div style="background:var(--surface2);border-radius:16px 16px 16px 4px;padding:14px;font-size:14.5px;max-width:340px">Hi Jordan, this is HC Capital — we got your form. We understand, and it’s private: nothing is shared publicly. We don’t lend directly — we help you get to a better lending option. Finish your request on SoLo Funds with our step-by-step guide — we’ll help find &amp; verify it for you — then submit the name on your loan request here: <span style="color:var(--teal);text-decoration:underline">hccapital.example/guide/jordan-miller-a7f3</span></div>
+            <p class="small" style="margin-top:10px">Discreet wording on purpose: the text says “HC Capital” and “your request” only — no amount, no loan detail anyone glancing at the phone would learn from.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>If they don’t come back</h2><p>We don’t go quiet — and we don’t nag. Every follow-up reminds them why it’s worth finishing with HC Capital’s help getting to a better lending option.</p></div></div>
+          <div class="card-b" style="padding-top:10px">
+            <ul class="note-list">
+              <li><span><strong>Same day:</strong> “We’re holding your place — your guide is ready when you are.”</span></li>
+              <li><span><strong>Day 1:</strong> “We understand things get busy. It’s still private, it takes 5–10 minutes, and we’ll verify it for you.”</span></li>
+              <li><span><strong>Day 3:</strong> Final nudge + same personal link, one tap back into Step 5.</span></li>
+              <li><span><strong>In the inbox:</strong> anyone still at “Guide sent” after 3 days is flagged for a personal, discreet follow-up — not an automated blast.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h2 style="font-family:Archivo,sans-serif;font-size:20px;margin:0">The strong follow-up — the copy they actually receive</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin:6px 0 0;max-width:760px">This is the follow-up sequence for anyone who hasn’t returned yet. Same message every time, said with care: <strong style="color:var(--ink)">we understand, it’s private, and HC Capital only helps you get to a better lending option — that help is better than going it alone.</strong></p>
+      <div class="followup-grid">
+        <div class="follow-card"><span class="when">Follow-up 1 · Same day</span><b>“We’ve got you — here’s your guide”</b><p>Reassurance first, steps second. They hear from a real team, not just an app.</p><div class="copy">Hi Jordan, it’s HC Capital. We understand asking for help isn’t easy — thank you for trusting us. It’s private: nothing you share is posted publicly. Your guided steps are ready here, and we’ll personally match &amp; verify your SoLo Funds request once you’re done: [your personal link]</div></div>
+        <div class="follow-card"><span class="when">Follow-up 2 · Day 1 — not finished</span><b>“Still here, no pressure — and no judgment”</b><p>For borrowers who opened the guide but didn’t post, or posted but didn’t come back.</p><div class="copy">Hi Jordan, just checking in from HC Capital. We understand life gets in the way — there’s no judgment and no rush to explain. Your request is still open with us, and it stays private. Finish on SoLo Funds, then submit the name on your request so we can find and verify it for you: [your personal link]</div></div>
+        <div class="follow-card"><span class="when">Follow-up 3 · Day 3 — why our help</span><b>“Don’t post alone and hope — let us look out for it”</b><p>The clearest “why us” message: alone vs. guided, matched, and followed up — with HC Capital as your guide, not your lender.</p><div class="copy">Jordan, a quick note from HC Capital: you could leave your SoLo Funds request sitting in the list on its own — or finish with our help and have a team actually looking for it. We only help you get to a better lending option; we don’t fund it ourselves. Submit the name on your request and we’ll help match it to your form, verify it, and contact you directly — privately — with next steps: [your personal link]</div></div>
+        <div class="follow-card"><span class="when">Follow-up 4 · Final — personal</span><b>“Last check-in — reply and we’ll help”</b><p>Sent personally from the inbox, not as a mass reminder. Gives them an easy, private way back in.</p><div class="copy">Hi Jordan, this is our last check-in from HC Capital. We understand if things have changed — just reply to this message and let us know. If you still need the funds, we’re here, it’s private, and we’ll walk you through the last step together. No hard feelings if not — your information stays with us either way.</div></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>The promise in every follow-up:</strong> We understand. It’s private. You’re not doing this alone. HC Capital never shames, never threatens, and never shares a borrower’s situation to get a response — the follow-up earns the return by building trust, not pressure.</div>
+    </div>
+  </section>
+
+  <section class="assumptions">
+    <h2 style="font-family:Archivo,sans-serif;font-size:20px;margin:0">Mockup assumptions — confirm these and this becomes the real build</h2>
+    <div class="assumptions-grid">
+      <div class="assump"><b>1 · How it’s sent</b><p>Assumed: a personal link by email (and text if you have the number), sent manually from the inbox with one click. Can be made automatic on form submit instead.</p></div>
+      <div class="assump"><b>2 · What they enter on SoLo</b><p>Assumed: the amount from their HC Capital form, with a note that new SoLo members may be capped lower. Still needed from you: the exact reason wording, term, and any tip / return % they should use.</p></div>
+      <div class="assump"><b>3 · Where returns land</b><p>Assumed: the same HC Capital inbox, matched by name + email/phone + amount, then manually verified on SoLo. Still needed: who reviews it, and what the borrower is told after verification.</p></div>
+      <div class="assump"><b>4 · HC Capital’s role — confirmed</b><p>Confirmed in this version: HC Capital only helps the borrower get to a better lending option on SoLo Funds. It does not lend, fund, approve, or guarantee a loan — lenders on SoLo Funds decide. That wording now runs through the hero, “why us” section, borrower guide, and every follow-up, alongside “We understand — and it’s private.”</p></div>
+    </div>
+  </section>
+
+  <footer><span>HC Capital — SoloFunds Guided Return Flow · Mockup v3 — HC Capital as guide, not lender</span><span>HC Capital only helps borrowers get to a better lending option. Borrower link in production would live on your Guide site and point to solofunds.com for the application itself.</span></footer>
+</div>
+
+<div class="mobile-bar" id="mobileBar" aria-label="Mobile quick actions">
+  <button class="btn btn-primary" id="mobileBarBtn" onclick="mobileBarAction()">Go to Step 5 — submit the name ↓</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  var currentTab='org';
+  function isMobile(){ return window.innerWidth <= 640; }
+  function updateMobileBar(){
+    var bar=document.getElementById('mobileBar');
+    var btn=document.getElementById('mobileBarBtn');
+    if(!bar) return;
+    if(isMobile() && currentTab==='borrower'){
+      bar.classList.add('show-mobile');
+      btn.textContent='I’ve posted on SoLo — go to Step 5 form ↓';
+    } else if(isMobile() && currentTab==='org'){
+      bar.classList.add('show-mobile');
+      btn.textContent='Preview what borrowers see on mobile →';
+    } else if(isMobile() && currentTab==='message'){
+      bar.classList.add('show-mobile');
+      btn.textContent='See the borrower guide →';
+    } else {
+      bar.classList.remove('show-mobile');
+    }
+  }
+  function mobileBarAction(){
+    if(currentTab==='borrower'){
+      var el=document.getElementById('returnFormCard');
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    } else {
+      switchTab('borrower');
+    }
+  }
+  function switchTab(name){
+    currentTab=name;
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab===name ? 'true':'false'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('show'); });
+    document.getElementById('panel-'+name).classList.add('show');
+    updateMobileBar();
+    window.scrollTo({top: document.querySelector('.tabs').offsetTop - 12, behavior:'smooth'});
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.tab); }); });
+  window.addEventListener('resize', updateMobileBar);
+  // Mobile visitors are almost always borrowers — land them straight on the guide
+  if(isMobile()){
+    currentTab='borrower';
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab==='borrower' ? 'true':'false'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('show'); });
+    document.getElementById('panel-borrower').classList.add('show');
+  }
+  updateMobileBar();
+
+  var toastTimer;
+  function toast(msg){
+    var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); }, 3200);
+  }
+
+  // Org: send guide
+  document.querySelectorAll('.send-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var row=btn.closest('.applicant'); var status=row.querySelector('.status');
+      status.className='pill sent status'; status.textContent='● Guide sent — waiting';
+      btn.textContent='Guide sent'; btn.disabled=true; btn.classList.remove('btn-primary');
+      document.getElementById('queueCount').textContent='2 waiting';
+      toast('Guided process sent — personal link created for this borrower.');
+    });
+  });
+  // Org: verify
+  document.querySelectorAll('.verify-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var row=btn.closest('.applicant'); var status=row.querySelector('.status');
+      status.className='pill verified status'; status.textContent='● Verified on SoLo';
+      btn.textContent='Done'; btn.disabled=true; btn.classList.remove('btn-navy');
+      toast('Marked verified — in the live version this would trigger the borrower’s next-step message.');
+    });
+  });
+
+  // Borrower checklist
+  var steps=document.querySelectorAll('[data-step]');
+  function updateProgress(){
+    var done=document.querySelectorAll('[data-step].done').length;
+    document.getElementById('progressBar').style.width=(done/steps.length*100)+'%';
+    document.getElementById('progressText').textContent=done+' of '+steps.length+' steps done';
+  }
+  steps.forEach(function(step){
+    step.querySelector('.check').addEventListener('click', function(){ step.classList.toggle('done'); updateProgress(); });
+  });
+  updateProgress();
+
+  // Return form
+  document.getElementById('returnForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim();
+    var contact=document.getElementById('fContact').value.trim();
+    var err=document.getElementById('formError');
+    if(!name || !contact){ err.style.display='block'; err.textContent='Please add the exact name on your SoLo request and your email or phone so HC Capital can match you.'; return; }
+    err.style.display='none';
+    var first=name.split(' ')[0];
+    document.getElementById('successName').textContent=first;
+    document.getElementById('successExact').textContent='“'+name+'”';
+    document.getElementById('refCode').textContent='HC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    var box=document.getElementById('successBox'); box.classList.add('show');
+    // mark step 5 done visually
+    if(steps[4] && !steps[4].classList.contains('done')){ steps[4].classList.add('done'); updateProgress(); }
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Mock submission received — this is the confirmation the borrower would see.');
+  });
+</script>
+</body>
+</html>
